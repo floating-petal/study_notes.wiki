@@ -1,1 +1,2 @@
-Welcome to the study_notes wiki!
+本文档不包含任何机密内容和涉密内容，均是本人对开源论文，开源代码的解读。
+
