@@ -1,9 +1,27 @@
 # 安装
+## Docker安装
+参考：https://blog.csdn.net/weixin_44355653/article/details/140267707
+```
+sudo apt-get update
+# 安装docker依赖
+sudo apt-get install ca-certificates curl gnupg lsb-release
+# 添加docker密钥
+curl -fsSL http://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg | sudo apt-key add -
+# 添加阿里云docker软件源
+sudo add-apt-repository "deb [arch=amd64] http://mirrors.aliyun.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
+# 安装docker
+apt-get install docker-ce docker-ce-cli containerd.io
+# 配置用户组(非必须操作，此操作目的是为了以后执行docker命令时无需输入sudo密码，避免这些重复操作而已。)
+sudo usermod -aG docker $USER
+sudo reboot
+```
 验证安装：运行下面的指令后会自动拉取镜像并执行
 ```
 sudo docker run hello-world
 ```
-# 安装nvidia-docker
+## nvidia-docker安装
+参考：https://zhuanlan.zhihu.com/p/15194336245
+
 1. 前往官方安装文档查看最新版本号：https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 2. 前往github下载对应的安装文件(在网页端下载，不可使用wget)：https://github.com/NVIDIA/libnvidia-container/tree/gh-pages/stable/deb/amd64
 ```
