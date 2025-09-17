@@ -51,3 +51,14 @@ sudo nvidia-ctk runtime configure --runtime=docker
 ```
 sudo systemctl restart docker
 ```
+其他指令：
+```
+# 查看启动的容器
+docker ps
+# 查看所有容器
+docker ps -a
+# 启动容器
+docker start {container_name}
+# 进入启动的容器
+docker exec -it {name} /bin/bash
+```
