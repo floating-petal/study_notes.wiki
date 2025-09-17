@@ -61,4 +61,14 @@ docker ps -a
 docker start {container_name}
 # 进入启动的容器
 docker exec -it {name} /bin/bash
+
+# 重启服务
+sudo systemctl daemon-reload
+sudo systemctl restart docker
 ```
+# 配置深度学习环境
+1. 拉取[cuda和英伟达镜像](https://hub.docker.com/r/nvidia/cuda/tags)
+```
+docker pull nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+```
+2. 
