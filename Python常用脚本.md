@@ -53,3 +53,38 @@ if __name__ == "__main__":
     save_name = "xxxx"
     hd.download_datasets(dataset_name, f"{save_dir}/{save_name}", allow_patterns)
 ```
+# 文件读取
+```python
+import json
+import pandas as pd
+
+class FileReader:
+    """文件读取工具类"""
+
+    @staticmethod
+    def read_json(file_path, encoding="utf-8"):
+        """读取 JSON 文件，返回 Python 对象"""
+        with open(file_path, 'r', encoding=encoding) as f:
+            return json.load(f)
+
+    @staticmethod
+    def read_txt(file_path, encoding="utf-8"):
+        """读取 TXT 文件，返回行列表"""
+        with open(file_path, 'r', encoding=encoding) as f:
+            return f.readlines()
+
+    @staticmethod
+    def read_csv(file_path, encoding="utf-8"):
+        """读取 CSV 文件，返回 Pandas DataFrame"""
+        return pd.read_csv(file_path, encoding=encoding)
+
+    @staticmethod
+    def read_parquet(file_path):
+        """读取 Parquet 文件，返回 Pandas DataFrame"""
+        return pd.read_parquet(file_path)
+
+    @staticmethod
+    def read_excel(file_path, sheet_name=0):
+        """读取 Excel 文件，返回 Pandas DataFrame"""
+        return pd.read_excel(file_path, sheet_name=sheet_name)
+```
